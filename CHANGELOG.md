@@ -1,5 +1,41 @@
 # Sardroid Server — Changelog
 
+## 9.9.9 - 2026-11-28
+
+### L'app nel server e' la 8.4
+
+- Il file di installazione dell'app che si scarica dalla dashboard e'
+  ora la versione 8.4. Chi la installa da qui ha gia' l'ultima, senza
+  doverla aggiornare dopo.
+
+### Si vede cosa finisce nel QR di accoppiamento
+
+- In cima alla dashboard, fra BROKER e MAPPE, c'e' una riga nuova:
+  BROKER NEL QR. Dice quale broker viene annunciato ai telefoni quando
+  si genera il codice di accoppiamento, che puo' essere tutt'altro da
+  quello che usa il server: un broker aziendale ha due facce, e i
+  telefoni con la loro SIM vedono solo quella esposta verso Internet.
+  Finora la differenza si poteva scoprire solo aprendo le impostazioni,
+  oppure - peggio - dal telefono di una squadra che non si collega,
+  lontano da dove si poteva rimediare.
+- La riga dice anche il trasporto e la cifratura quando non sono quelli
+  normali, scrive "(come sopra)" se non c'e' una configurazione a parte,
+  e avvisa in rosso se l'interruttore e' acceso ma mancano host o porta:
+  in quel caso il server si rifiuta di generare il QR, ed e' meglio
+  saperlo prima che davanti alla squadra pronta a partire. Se
+  l'interruttore e' spento ma nei campi e' rimasta una configurazione
+  vecchia, non la mostra: nel QR non ci andrebbe comunque, e mostrarla
+  direbbe una cosa falsa.
+
+### Un contrassegno illeggibile nel tema chiaro
+
+- Quando il controllo degli aggiornamenti non riesce, il contrassegno in
+  fondo alla dashboard lo dice: ma nel tema chiaro la scritta era scura
+  su fondo scuro e non si leggeva. Nel tema scuro andava bene, ed e' il
+  motivo per cui era passato inosservato. Adesso e' tenue come il
+  contrassegno verde accanto, e si legge in entrambi i temi.
+
+
 ## 9.9.8 - 2026-11-15
 
 ### L'app nel server e' la 8.3
@@ -23,17 +59,26 @@
   vedeva guardando il programma, perche' a schermo funzionava tutto: si
   vedeva solo aprendo il PDF. La guida al server e' passata da 20 a 30
   pagine, quella all'app da 20 a 26.
-- La guida al server ha una settima situazione, la prima che non e' una
-  ricerca: un gruppo di persone che si sparpaglia in un bosco, senza
-  nessuno che comandi e senza una sala operativa dietro. Serve anche a
-  chi fa soccorso, perche' e' il posto dove il limite del broker
-  integrato si vede nudo: per cinque ore la mappa resta vuota e non c'e'
-  niente di rotto. Le sei situazioni di soccorso restano tutte, e
-  restano per prime.
-- Dice anche una cosa che prima non era scritta da nessuna parte: dove
-  non c'e' una sala operativa che guarda lo schermo, l'SOS dell'app non
-  e' un modo per chiedere aiuto. Serve a lasciare un punto con un'ora,
-  che si legge al ritorno; per l'aiuto restano il telefono e il 112.
+- Tutte e due le guide hanno una situazione nuova, la prima che non e'
+  una ricerca: un gruppo di persone che si sparpaglia in un bosco, senza
+  nessuno che comandi e senza una sala operativa dietro - raccontata da
+  chi guarda il portatile nella guida al server, e da chi cammina col
+  telefono in quella all'app. Serve anche a chi fa soccorso, perche' e'
+  il posto dove il limite del broker integrato si vede nudo: per cinque
+  ore la mappa resta vuota e non c'e' niente di rotto. Le situazioni di
+  soccorso restano tutte, e restano per prime. Dicono anche una cosa che
+  prima non era scritta da nessuna parte: dove non c'e' una sala
+  operativa che guarda lo schermo, l'SOS dell'app non e' un modo per
+  chiedere aiuto - serve a lasciare un punto con un'ora, che si legge al
+  ritorno, e per l'aiuto restano il telefono e il 112.
+
+### Un contrassegno illeggibile nel tema chiaro
+
+- Quando il controllo degli aggiornamenti non riesce, il contrassegno
+  in fondo alla dashboard lo dice: ma nel tema chiaro la scritta era
+  scura su fondo scuro e non si leggeva. Nel tema scuro andava bene, ed
+  e' il motivo per cui era passato inosservato. Adesso e' tenue come il
+  contrassegno verde accanto, e si legge in entrambi i temi.
 
 ### Dentro, per chi ci lavora
 
