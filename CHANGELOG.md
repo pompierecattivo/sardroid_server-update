@@ -1,5 +1,26 @@
 # Sardroid Server — Changelog
 
+## 10.0.1 - 2026-12-07
+
+### L'aggiornamento automatico funziona anche con un nome utente accentato
+
+- Se il programma era installato in una cartella personale il cui nome
+  contiene una lettera accentata (Nicolò, José, Müller e simili),
+  l'aggiornamento automatico si fermava dicendo di non riuscire a copiare
+  il nuovo programma. La causa era un'altra: il percorso veniva letto
+  male. Il programma non si danneggiava e restava alla versione
+  precedente, ma riprovando dava sempre lo stesso errore.
+- Chi ha un percorso senza accenti non era interessato.
+
+### Nota per chi aggiorna dalla 10.0.0 con un percorso accentato
+
+- La correzione sta nella 10.0.1, quindi una 10.0.0 installata su un
+  percorso accentato usa ancora il meccanismo difettoso per scaricarla e
+  non riesce ad aggiornarsi da sé. In quel caso va installata una volta
+  con il file di installazione; dalle versioni successive l'aggiornamento
+  automatico torna a funzionare.
+
+
 ## 10.0.0 - 2026-12-07
 
 ### Le aree circolari si vedono anche negli altri programmi
