@@ -1,5 +1,39 @@
 # Sardroid Server — Changelog
 
+## 10.0.0 - 2026-12-07
+
+### Le aree circolari si vedono anche negli altri programmi
+
+- Un'area o una zona circolare esportata in GeoJSON o KML ora si disegna
+  come area anche in QGIS, Google Earth e negli altri programmi di mappe.
+  Prima quei programmi mostravano un puntino: il raggio c'era nel file,
+  ma loro non sapevano cosa fosse.
+- Reimportando il file il cerchio resta un cerchio, con il suo raggio
+  modificabile: non diventa un poligono di vertici fissi.
+- Lo stesso cerchio ora esce identico in tutti e quattro i formati. Prima
+  cambiava forma a seconda del formato scelto.
+
+### Cancellare una ricerca conclusa richiede di essere amministratore
+
+- Prima la cancellazione di una sessione dall'elenco non chiedeva nessuna
+  credenziale. Ora la chiede, come le altre operazioni che distruggono
+  dati. Dalla dashboard non cambia nulla per chi ha fatto l'accesso.
+
+### La voce Dashboard nel menu Start apre la pagina giusta
+
+- Chi installava il programma da zero si trovava il server su una porta e
+  il collegamento "Dashboard" del menu Start puntato su un'altra: il
+  collegamento apriva una pagina che non risponde, mentre il server
+  funzionava. Ora la porta e' la stessa in tutti i punti.
+
+### Un import interrotto non lascia una ricerca a meta'
+
+- Se l'importazione di una sessione si interrompe (disco pieno, file
+  danneggiato), la cartella parziale viene rimossa invece di restare
+  nell'elenco delle ricerche come se fosse una sessione vera. I file di
+  appoggio vengono ripuliti anche quando qualcosa va storto.
+
+
 ## 9.9.9 - 2026-11-28
 
 ### L'app nel server e' la 8.4
