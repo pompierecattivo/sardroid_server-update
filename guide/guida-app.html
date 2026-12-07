@@ -1374,7 +1374,20 @@ td .min { font-family: var(--mono); font-size: 0.74rem; color: var(--inchiostro-
             <em>creano</em> dalla tab Mappa; qui si gestiscono e si esportano.</div></li>
           <li><div class="che" data-i18n="k298">Aree</div><div class="quando" data-i18n="k320">Le aree che hai disegnato tu. Si esportano
             in GPX, KML o GeoJSON.</div></li>
+          <li><div class="che" data-i18n="k356">Posizione Attuale</div><div class="quando" data-i18n="k357">Dove sei
+            adesso: Latitudine, Longitudine, Altitudine, <strong>Precisione</strong>, Batteria e
+            l'ora dell'ultimo Aggiornamento. La Precisione &egrave; come capisci se il GPS ha
+            agganciato davvero: guardala prima di uscire. Se dice &laquo;Posizione non
+            disponibile&raquo;, il telefono non ha ancora un punto.</div></li>
+          <li><div class="che" data-i18n="k358">Uscita Forzata</div><div class="quando" data-i18n="k359">In fondo,
+            l'unica con lo sfondo rosato e l'icona di spegnimento:
+            <strong>Chiudi App</strong> ferma tutti i servizi e chiude l'app. Chiede
+            conferma e lo dice: &laquo;Tutti i servizi (tracking, live location, SOS passivo)
+            verranno fermati&raquo;. <strong>Qui smetti di essere seguito dalla sala</strong>, e
+            non c'&egrave; nient'altro nell'app che lo faccia. Non &egrave; il modo di mettere via
+            il telefono a fine serata: &egrave; il modo di spegnere tutto apposta.</div></li>
         </ul>
+
       </div>
 
       <div class="tabcard">
@@ -1704,7 +1717,7 @@ td .min { font-family: var(--mono); font-size: 0.74rem; color: var(--inchiostro-
 
   <footer class="coda">
   <p data-i18n="k176">Guida pensata per chi è in squadra, non per chi sviluppa. I nomi delle schermate, dei pulsanti e
-  degli avvisi sono quelli che compaiono sullo schermo dell'app, versione 8.2.</p>
+  degli avvisi sono quelli che compaiono sullo schermo dell'app.</p>
   <p style="margin-top:0.7rem" data-i18n="k177">L'altra metà del sistema ha la sua guida, scritta per chi coordina
   dalla sala: <a href="guida-server.html">Sardroid Server sul
   campo</a>.</p>
@@ -1944,7 +1957,7 @@ var DIZ = {
     k173: "What you really risk with a public broker",
     k174: "The broker's TLS and the data encryption are two different things",
     k175: "The broker also decides where the phone looks for the maps",
-    k176: "A guide written for people on a team, not for developers. The names of the screens, the buttons and the warnings are the ones that appear on the app screen, version 8.2.",
+    k176: "A guide written for people on a team, not for developers. The names of the screens, the buttons and the warnings are the ones that appear on the app screen.",
     k177: "The other half of the system has its own guide, written for the people coordinating from the control room: <a href=\"guida-server.html\">Sardroid Server in the field</a>.",
     k178: "Location, camera, notifications. Without location the app cannot do its job.",
     k179: "An alias — your surname, &quot;Squadra Alfa&quot;, &quot;Team 1&quot; — and a phone number. The control room sees that instead of a code. It is worth doing straight away: it is the difference between &quot;who is SD_4A7F?&quot; and &quot;that is Rossi&quot;.",
@@ -2248,7 +2261,12 @@ var DIZ = {
     y012: "you open it at the station, not in the valley",
     y013: "travel",
     y014: "threshold",
-    y015: "state"
+    y015: "state",
+
+    k356: "Current Position",
+    k357: "Where you are now: Latitude, Longitude, Altitude, Accuracy, Battery and the time of the last Update. Accuracy is how you tell whether the GPS has really locked on: check it before you set out. If it says «Position unavailable», the phone has no fix yet.",
+    k358: "Force Exit",
+    k359: "At the bottom, the only one with a pink-tinted background and the power-off icon: Close App stops all services and closes the app. It asks for confirmation and says so: «All services (tracking, live location, passive SOS) will be stopped». This is where you stop being tracked from base, and nothing else in the app does that. It is not how you put the phone away at the end of the evening: it is how you deliberately switch everything off."
   },
   es: {
     k338: "<span class=\"num\">09</span> <span class=\"titolo-sc\">De setas con los amigos, nadie al mando <span class=\"luogo\">mañana &middot; bosque espeso, el portátil se queda en el coche</span></span> <span class=\"piu\">+</span>",
@@ -2461,7 +2479,7 @@ var DIZ = {
     k173: "Qué arriesgas de verdad con un broker público",
     k174: "El TLS del broker y el cifrado de los datos son dos cosas distintas",
     k175: "El broker decide también dónde busca el teléfono los mapas",
-    k176: "Guía pensada para quien está en el equipo, no para quien desarrolla. Los nombres de las pantallas, de los botones y de los avisos son los que aparecen en la pantalla de la app, versión 8.2.",
+    k176: "Guía pensada para quien está en el equipo, no para quien desarrolla. Los nombres de las pantallas, de los botones y de los avisos son los que aparecen en la pantalla de la app.",
     k177: "La otra mitad del sistema tiene su guía, escrita para quien coordina desde la sala: <a href=\"guida-server.html\">Sardroid Server sul campo</a>.",
     k178: "Posición, cámara, notificaciones. Sin posición la app no puede hacer su trabajo.",
     k179: "Un alias — el apellido, &quot;Equipo Alfa&quot;, &quot;Team 1&quot; — y un número de teléfono. En sala ven eso en lugar de un código. Vale la pena hacerlo ya: es la diferencia entre &quot;¿quién es SD_4A7F?&quot; y &quot;es Rossi&quot;.",
@@ -2765,7 +2783,12 @@ var DIZ = {
     y012: "se abre en el cuartel, no en el valle",
     y013: "recorrido",
     y014: "umbral",
-    y015: "estado"
+    y015: "estado",
+
+    k356: "Posición Actual",
+    k357: "Dónde estás ahora: Latitud, Longitud, Altitud, Precisión, Batería y la hora de la última Actualización. La Precisión es cómo sabes si el GPS ha fijado de verdad: mírala antes de salir. Si dice «Posición no disponible», el teléfono aún no tiene un punto.",
+    k358: "Salida Forzada",
+    k359: "Abajo, la única con el fondo rosado y el icono de apagado: Cerrar App detiene todos los servicios y cierra la app. Pide confirmación y lo dice: «Todos los servicios (tracking, localización en vivo, SOS pasivo) se detendrán». Aquí dejas de ser seguido desde el cuartel, y nada más en la app hace eso. No es la forma de guardar el teléfono al final de la tarde: es la forma de apagar todo a propósito."
   }
 };
 
