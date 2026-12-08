@@ -1,5 +1,45 @@
 # Sardroid Server — Changelog
 
+## 10.0.2 - 2026-12-08
+
+### I permessi dell'ospite valgono davvero
+
+- Chi entra come ospite vede solo i dati che gli sono stati concessi in
+  **Impostazioni > Sicurezza > Permessi Ospite**. Prima quegli interruttori
+  spegnevano la visualizzazione sulla mappa, ma i dati restavano
+  raggiungibili a chi, invece di guardare la pagina, chiedeva direttamente
+  l'indirizzo: tracce, punti notevoli, foto, zone e contatti erano tutti
+  ottenibili, comprese le esportazioni in CSV e GPX.
+- Ora decide il server: un dato spento non viene consegnato in nessun modo.
+- Vale anche per gli aggiornamenti in tempo reale: un ospite non riceve piu'
+  i messaggi, gli SOS, i contatti e i codici di aggancio dei telefoni.
+- **L'interruttore delle posizioni ora si puo' spegnere.** Prima restava
+  acceso qualunque cosa si scegliesse.
+- I due interruttori separati per i telefoni Sardroid e per i tracker dei
+  plugin non venivano salvati: ora funzionano.
+- Chi non usa l'accesso come ospite non era interessato.
+
+### Le guide si aprono anche senza rete
+
+- I due pulsanti in **Impostazioni > Informazioni** aprivano le guide da
+  internet: senza connessione non si leggevano, ed e' la situazione in cui
+  servono di piu'. Ora le guide sono dentro il programma.
+- Le guide restano pubblicate anche su internet, per chi vuole leggerle da
+  un altro dispositivo.
+
+### Due disegni nelle guide
+
+- La guida del server ha due schemi nuovi: che strada fa un punto dal
+  telefono alla sala con i tre punti in cui il percorso si puo' interrompere,
+  e chi vede cosa fra amministratore, operatore e ospite.
+
+### Le guide non sono piu' in PDF
+
+- Restano le guide in pagina web, che sono le stesse e si aggiornano
+  insieme al programma. Chi vuole la carta puo' stampare la pagina dal
+  browser: il contenuto e' lo stesso.
+
+
 ## 10.0.1 - 2026-12-07
 
 ### L'aggiornamento automatico funziona anche con un nome utente accentato

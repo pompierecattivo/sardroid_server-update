@@ -1,10 +1,13 @@
 {
-    "versione":  "10.0.1",
+    "versione":  "10.0.2",
     "url":  "https://github.com/pompierecattivo/sardroid_server-update/releases/latest/download/SardroidServer.exe",
     "changelog_url":  "https://github.com/pompierecattivo/sardroid_server-update/blob/main/CHANGELOG.md",
     "note":  [
-                 "Se il programma era installato in una cartella personale il cui nome contiene una lettera accentata (Nicolò, José, Müller e simili), l'aggiornamento automatico si fermava dicendo di non riuscire a copiare il nuovo programma. La causa era un'altra: il percorso veniva letto male. Il programma non si danneggiava e restava alla versione precedente, ma riprovando dava sempre lo stesso errore.",
-                 "Chi ha un percorso senza accenti non era interessato.",
-                 "La correzione sta nella 10.0.1, quindi una 10.0.0 installata su un percorso accentato usa ancora il meccanismo difettoso per scaricarla e non riesce ad aggiornarsi da sé. In quel caso va installata una volta con il file di installazione; dalle versioni successive l'aggiornamento automatico torna a funzionare."
+                 "Chi entra come ospite vede solo i dati che gli sono stati concessi in **Impostazioni > Sicurezza > Permessi Ospite**. Prima quegli interruttori spegnevano la visualizzazione sulla mappa, ma i dati restavano raggiungibili a chi, invece di guardare la pagina, chiedeva direttamente l'indirizzo: tracce, punti notevoli, foto, zone e contatti erano tutti ottenibili, comprese le esportazioni in CSV e GPX.",
+                 "Ora decide il server: un dato spento non viene consegnato in nessun modo.",
+                 "Vale anche per gli aggiornamenti in tempo reale: un ospite non riceve piu' i messaggi, gli SOS, i contatti e i codici di aggancio dei telefoni.",
+                 "**L'interruttore delle posizioni ora si puo' spegnere.** Prima restava acceso qualunque cosa si scegliesse.",
+                 "I due interruttori separati per i telefoni Sardroid e per i tracker dei plugin non venivano salvati: ora funzionano.",
+                 "Chi non usa l'accesso come ospite non era interessato."
              ]
 }
