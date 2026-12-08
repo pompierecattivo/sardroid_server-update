@@ -1,13 +1,13 @@
 {
-    "versione":  "10.0.2",
+    "versione":  "10.0.3",
     "url":  "https://github.com/pompierecattivo/sardroid_server-update/releases/latest/download/SardroidServer.exe",
     "changelog_url":  "https://github.com/pompierecattivo/sardroid_server-update/blob/main/CHANGELOG.md",
     "note":  [
-                 "Chi entra come ospite vede solo i dati che gli sono stati concessi in **Impostazioni > Sicurezza > Permessi Ospite**. Prima quegli interruttori spegnevano la visualizzazione sulla mappa, ma i dati restavano raggiungibili a chi, invece di guardare la pagina, chiedeva direttamente l'indirizzo: tracce, punti notevoli, foto, zone e contatti erano tutti ottenibili, comprese le esportazioni in CSV e GPX.",
-                 "Ora decide il server: un dato spento non viene consegnato in nessun modo.",
-                 "Vale anche per gli aggiornamenti in tempo reale: un ospite non riceve piu' i messaggi, gli SOS, i contatti e i codici di aggancio dei telefoni.",
-                 "**L'interruttore delle posizioni ora si puo' spegnere.** Prima restava acceso qualunque cosa si scegliesse.",
-                 "I due interruttori separati per i telefoni Sardroid e per i tracker dei plugin non venivano salvati: ora funzionano.",
-                 "Chi non usa l'accesso come ospite non era interessato."
+                 "Chi entra come ospite può guardare e non può toccare. Prima, pur vedendo solo i dati concessi, poteva fermare il broker MQTT, cancellare messaggi e zone, escludere un soccorritore dalla mappa e chiudere la sessione in corso: tutte cose che non compaiono nella sua pagina, ma che erano raggiungibili chiedendo direttamente l'indirizzo.",
+                 "Ora il rifiuto arriva dal server e vale per ogni operazione che modifica, comprese quelle che verranno aggiunte in futuro.",
+                 "L'ospite può ancora uscire dal programma, naturalmente.",
+                 "Chi non usa l'accesso come ospite non era interessato.",
+                 "Era quello che la guida prometteva da sempre, e il programma non lo rispettava: un operatore poteva cambiare le impostazioni, fermare il broker e MQTT, creare o chiudere le sessioni, modificare rete e proxy, gestire le mappe offline e accoppiare telefoni nuovi.",
+                 "Ora quelle operazioni chiedono l'amministratore. L'operatore continua a fare il suo lavoro sul campo: zone, messaggi alle squadre, allarmi SOS, nomi e colori dei dispositivi, tracce, punti notevoli ed esportazioni."
              ]
 }

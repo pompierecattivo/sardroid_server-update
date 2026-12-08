@@ -1,5 +1,67 @@
 # Sardroid Server — Changelog
 
+## 10.0.3 - 2026-12-08
+
+### L'accesso come ospite non modifica nulla
+
+- Chi entra come ospite può guardare e non può toccare. Prima, pur vedendo
+  solo i dati concessi, poteva fermare il broker MQTT, cancellare messaggi e
+  zone, escludere un soccorritore dalla mappa e chiudere la sessione in
+  corso: tutte cose che non compaiono nella sua pagina, ma che erano
+  raggiungibili chiedendo direttamente l'indirizzo.
+- Ora il rifiuto arriva dal server e vale per ogni operazione che modifica,
+  comprese quelle che verranno aggiunte in futuro.
+- L'ospite può ancora uscire dal programma, naturalmente.
+- Chi non usa l'accesso come ospite non era interessato.
+
+### L'operatore non cambia le impostazioni del server
+
+- Era quello che la guida prometteva da sempre, e il programma non lo
+  rispettava: un operatore poteva cambiare le impostazioni, fermare il
+  broker e MQTT, creare o chiudere le sessioni, modificare rete e proxy,
+  gestire le mappe offline e accoppiare telefoni nuovi.
+- Ora quelle operazioni chiedono l'amministratore. L'operatore continua a
+  fare il suo lavoro sul campo: zone, messaggi alle squadre, allarmi SOS,
+  nomi e colori dei dispositivi, tracce, punti notevoli ed esportazioni.
+- Chi usa il programma solo dalla macchina su cui gira non era interessato:
+  da lì si è sempre amministratore.
+
+### Aprire una cartella richiede di essere davanti al computer del server
+
+- I pulsanti che aprono la cartella delle sessioni, quella delle mappe
+  offline o una cartella qualsiasi funzionavano anche da remoto, e facevano
+  comparire finestre sullo schermo del computer che ospita il server
+  mentre qualcuno ci stava lavorando.
+- Ora funzionano solo da quella macchina, come già accadeva per lo
+  spegnimento e il riavvio.
+
+### Il telefono non consegna più la sua chiave di cifratura
+
+- L'elenco dei dispositivi portava con sé anche la chiave con cui il
+  telefono cifra quello che manda. Nessuna pagina del programma la usa:
+  viaggiava in rete senza servire a nulla, verso qualunque collegamento
+  autenticato.
+- Ora non esce più, per nessun livello di accesso. Numero di telefono e
+  note dei soccorritori non arrivano più a chi entra come ospite, mentre
+  restano visibili ad amministratore e operatore, che li usano.
+
+### Pulizia
+
+- Rimosso dal file di configurazione un valore che annunciava una soglia
+  inesistente: diceva che un dispositivo risulta offline dopo trenta
+  minuti, mentre il programma lo marca offline dopo sessanta secondi. Non
+  era letto da nessuna parte e non cambiava il comportamento, ma chi lo
+  leggeva per sapere la soglia trovava il numero sbagliato.
+- Eliminato un manuale utente fermo a dicembre 2025, che non era
+  distribuito con il programma né collegato da nessuna pagina. Le guide
+  aggiornate sono quelle in **Impostazioni > Informazioni**.
+
+### La guida dice quello che il programma fa
+
+- La tabella dei tre livelli nella guida del server è stata riscritta
+  secondo le regole nuove, in italiano, inglese e spagnolo.
+
+
 ## 10.0.2 - 2026-12-08
 
 ### I permessi dell'ospite valgono davvero
