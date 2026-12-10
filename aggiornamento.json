@@ -1,13 +1,13 @@
 {
-    "versione":  "10.0.3",
+    "versione":  "10.0.4",
     "url":  "https://github.com/pompierecattivo/sardroid_server-update/releases/latest/download/SardroidServer.exe",
     "changelog_url":  "https://github.com/pompierecattivo/sardroid_server-update/blob/main/CHANGELOG.md",
     "note":  [
-                 "Chi entra come ospite può guardare e non può toccare. Prima, pur vedendo solo i dati concessi, poteva fermare il broker MQTT, cancellare messaggi e zone, escludere un soccorritore dalla mappa e chiudere la sessione in corso: tutte cose che non compaiono nella sua pagina, ma che erano raggiungibili chiedendo direttamente l'indirizzo.",
-                 "Ora il rifiuto arriva dal server e vale per ogni operazione che modifica, comprese quelle che verranno aggiunte in futuro.",
-                 "L'ospite può ancora uscire dal programma, naturalmente.",
-                 "Chi non usa l'accesso come ospite non era interessato.",
-                 "Era quello che la guida prometteva da sempre, e il programma non lo rispettava: un operatore poteva cambiare le impostazioni, fermare il broker e MQTT, creare o chiudere le sessioni, modificare rete e proxy, gestire le mappe offline e accoppiare telefoni nuovi.",
-                 "Ora quelle operazioni chiedono l'amministratore. L'operatore continua a fare il suo lavoro sul campo: zone, messaggi alle squadre, allarmi SOS, nomi e colori dei dispositivi, tracce, punti notevoli ed esportazioni."
+                 "Su un computer con l'ora avanti, i soccorritori che stavano trasmettendo apparivano fermi: comparivano nell'elenco, col nome e la posizione, ma la spia verde accanto alle coordinate restava spenta e il simbolo sulla mappa non lampeggiava.",
+                 "Non succedeva sul computer del server, dove l'ora e' quella giusta per definizione. Succedeva guardando da un altro computer, ed e' il motivo per cui era sfuggito: lo stesso soccorritore risultava vivo su uno schermo e fermo su un altro, nella stessa stanza.",
+                 "Il caso misurato aveva un minuto e mezzo di differenza. Bastava quello, perche' la soglia per dire \"sta trasmettendo adesso\" e' di novanta secondi.",
+                 "Adesso il programma si accorge da solo dello scarto, appena la pagina si collega, e ne tiene conto. Chi ha l'ora giusta non nota alcuna differenza.",
+                 "**L'orologio in alto diceva il falso.** Sotto c'e' scritto ORA SERVER, ma mostrava l'ora del computer da cui si guardava: nel caso misurato segnava 22:22:09 mentre il server erano le 22:20:37. Era il difetto peggiore dei tre, perche' toglieva l'unico modo di accorgersi degli altri due. Adesso mostra davvero l'ora del server.",
+                 "La spia di sincronizzazione gia' presente non poteva avvisare: controlla l'ora del server rispetto a internet, non quella di chi guarda rispetto al server. Poteva essere verde mentre il problema era in corso."
              ]
 }

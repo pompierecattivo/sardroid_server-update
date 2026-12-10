@@ -1,5 +1,88 @@
 # Sardroid Server — Changelog
 
+## 10.0.4 - 2026-12-10
+
+### Un computer con l'orologio sbagliato non spegne i soccorritori
+
+- Su un computer con l'ora avanti, i soccorritori che stavano trasmettendo
+  apparivano fermi: comparivano nell'elenco, col nome e la posizione, ma la
+  spia verde accanto alle coordinate restava spenta e il simbolo sulla mappa
+  non lampeggiava.
+- Non succedeva sul computer del server, dove l'ora e' quella giusta per
+  definizione. Succedeva guardando da un altro computer, ed e' il motivo per
+  cui era sfuggito: lo stesso soccorritore risultava vivo su uno schermo e
+  fermo su un altro, nella stessa stanza.
+- Il caso misurato aveva un minuto e mezzo di differenza. Bastava quello,
+  perche' la soglia per dire "sta trasmettendo adesso" e' di novanta secondi.
+- Adesso il programma si accorge da solo dello scarto, appena la pagina si
+  collega, e ne tiene conto. Chi ha l'ora giusta non nota alcuna differenza.
+- **L'orologio in alto diceva il falso.** Sotto c'e' scritto ORA SERVER, ma
+  mostrava l'ora del computer da cui si guardava: nel caso misurato segnava
+  22:22:09 mentre il server erano le 22:20:37. Era il difetto peggiore dei
+  tre, perche' toglieva l'unico modo di accorgersi degli altri due. Adesso
+  mostra davvero l'ora del server.
+- La spia di sincronizzazione gia' presente non poteva avvisare: controlla
+  l'ora del server rispetto a internet, non quella di chi guarda rispetto al
+  server. Poteva essere verde mentre il problema era in corso.
+- Corretta anche la scritta "visto poco fa" accanto a ogni dispositivo, che
+  per la stessa ragione poteva invecchiare un telefono appena sentito.
+- Vale per la dashboard e per la mappa a pagina intera. Sulla mappa pesava di
+  piu': li il lampeggio dipende solo dall'ora, e un orologio sbagliato
+  spegneva tutti i soccorritori insieme.
+
+### Si vede con quale livello si sta guardando
+
+- In basso, fra i contatori e i riquadri di destra, c'e' scritto se si sta
+  guardando come Admin o come Operatore.
+- Serviva perche' la pagina cambia aspetto in base al livello: a un operatore
+  spariscono le impostazioni, i comandi di cancellazione e la scheda del
+  broker. Chi la apriva vedeva una dashboard incompleta senza sapere se fosse
+  la pagina o il suo permesso, e cercava un guasto dove c'era una regola.
+- Vale anche sul computer del server, dove si e' sempre amministratori: un
+  riquadro che compare o sparisce a seconda di dove si e' seduti sarebbe piu'
+  confuso di uno che c'e' sempre.
+- Accanto al livello c'e' scritto anche **da dove** si sta guardando: dal
+  computer su cui gira il server, oppure da un altro computer collegato in
+  rete. Non e' un dettaglio tecnico: da davanti alla macchina si puo'
+  spegnere il server, cosa preclusa a chiunque da remoto, e un
+  amministratore che non vede un dato ha un motivo diverso da cercare a
+  seconda di dove si trova.
+- Chi entra come ospite non lo vede, perche' non apre questa pagina: il suo
+  accesso porta alla mappa a pagina intera, che si riconosce da sola.
+- Le parole sono le stesse dei pulsanti della pagina di accesso, nelle tre
+  lingue: chi sceglie un livello entrando ritrova quella parola.
+
+### La mappa per gli ospiti si accorge dei telefoni che tornano
+
+- Nella mappa a pagina intera, quella che si apre entrando come ospite, un
+  telefono che tornava a trasmettere poteva restare segnato come spento. Non
+  succedeva sempre: capitava a chi apriva la pagina DOPO che il telefono era
+  tornato attivo, e allora la pagina non riceveva mai la notizia.
+- Chi teneva la pagina aperta dall'inizio vedeva invece il cambiamento, e
+  questo rendeva il difetto difficile da riconoscere: due persone davanti a
+  due schermi, con la stessa mappa aperta, potevano vedere cose diverse sullo
+  stesso soccorritore.
+- La dashboard non ne era interessata: li il conteggio era giusto da sempre.
+- Nella stessa mappa, un telefono appena associato non compariva fino a
+  quando la pagina non veniva ricaricata a mano. Adesso viene registrato
+  subito, e appare appena manda la prima posizione.
+- Un dettaglio che riguarda chi guarda da due computer diversi: la data
+  dell'ultimo contatto ora arriva dal server e non dall'orologio del
+  computer che guarda. Due macchine con l'ora sfasata giudicavano "recente"
+  lo stesso dato in modo diverso.
+
+### Il motivo di un'esclusione resta a chi la decide
+
+- Quando un soccorritore viene escluso dalla mappa, chi lo esclude può
+  scrivere il perche'. Quel testo ora non esce piu' verso gli accessi come
+  ospite: puo' contenere il nome di una persona o la ragione di un
+  provvedimento, e serve solo a chi amministra.
+- L'informazione che quel telefono e' escluso continua invece a essere
+  visibile, perche' chi legge l'elenco deve sapere che il server lo sta
+  scartando.
+- Lo stesso vale per il foglio di calcolo dei dispositivi: la colonna resta,
+  ma a un ospite arriva vuota.
+
 ## 10.0.3 - 2026-12-08
 
 ### L'accesso come ospite non modifica nulla
