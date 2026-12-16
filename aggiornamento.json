@@ -1,13 +1,12 @@
 {
-    "versione":  "10.0.4",
+    "versione":  "10.0.5",
     "url":  "https://github.com/pompierecattivo/sardroid_server-update/releases/latest/download/SardroidServer.exe",
     "changelog_url":  "https://github.com/pompierecattivo/sardroid_server-update/blob/main/CHANGELOG.md",
     "note":  [
-                 "Su un computer con l'ora avanti, i soccorritori che stavano trasmettendo apparivano fermi: comparivano nell'elenco, col nome e la posizione, ma la spia verde accanto alle coordinate restava spenta e il simbolo sulla mappa non lampeggiava.",
-                 "Non succedeva sul computer del server, dove l'ora e' quella giusta per definizione. Succedeva guardando da un altro computer, ed e' il motivo per cui era sfuggito: lo stesso soccorritore risultava vivo su uno schermo e fermo su un altro, nella stessa stanza.",
-                 "Il caso misurato aveva un minuto e mezzo di differenza. Bastava quello, perche' la soglia per dire \"sta trasmettendo adesso\" e' di novanta secondi.",
-                 "Adesso il programma si accorge da solo dello scarto, appena la pagina si collega, e ne tiene conto. Chi ha l'ora giusta non nota alcuna differenza.",
-                 "**L'orologio in alto diceva il falso.** Sotto c'e' scritto ORA SERVER, ma mostrava l'ora del computer da cui si guardava: nel caso misurato segnava 22:22:09 mentre il server erano le 22:20:37. Era il difetto peggiore dei tre, perche' toglieva l'unico modo di accorgersi degli altri due. Adesso mostra davvero l'ora del server.",
-                 "La spia di sincronizzazione gia' presente non poteva avvisare: controlla l'ora del server rispetto a internet, non quella di chi guarda rispetto al server. Poteva essere verde mentre il problema era in corso."
+                 "Il programma del server non cambia: questa versione esiste per **distribuire l'applicazione aggiornata** che viaggia dentro al pacchetto, quella che si installa sui telefoni senza passare da internet.",
+                 "L'applicazione 8.5 corregge il modo in cui un telefono torna a trasmettere dopo essere rimasto senza rete. Prima, in alcuni casi, un telefono che usciva dalla copertura e poi rientrava **restava muto**: il server lo dava per spento e la sua posizione non arrivava piu', anche con la rete tornata. Per riaverlo bisognava aprire l'applicazione a mano.",
+                 "Misurato il 16 dicembre su un telefono vero, con 23 minuti senza rete: la trasmissione riprende da sola in **otto secondi** dal ritorno del segnale, senza toccare niente. Prima, nelle stesse condizioni, non riprendeva.",
+                 "Vale anche per le assenze lunghe: un soccorritore che resta ore fuori copertura - una valle, una galleria - torna visibile da solo appena il telefono ritrova il segnale.",
+                 "Chi aggiorna i telefoni da internet non e' interessato: prende la stessa applicazione per la sua strada. Questo pacchetto serve a chi installa sul posto, senza collegamento."
              ]
 }

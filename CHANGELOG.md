@@ -1,5 +1,27 @@
 # Sardroid Server — Changelog
 
+## 10.0.5 - 2026-12-16
+
+### Nel pacchetto c'e' l'applicazione 8.5
+
+- Il programma del server non cambia: questa versione esiste per
+  **distribuire l'applicazione aggiornata** che viaggia dentro al pacchetto,
+  quella che si installa sui telefoni senza passare da internet.
+- L'applicazione 8.5 corregge il modo in cui un telefono torna a trasmettere
+  dopo essere rimasto senza rete. Prima, in alcuni casi, un telefono che
+  usciva dalla copertura e poi rientrava **restava muto**: il server lo dava
+  per spento e la sua posizione non arrivava piu', anche con la rete tornata.
+  Per riaverlo bisognava aprire l'applicazione a mano.
+- Misurato il 16 dicembre su un telefono vero, con 23 minuti senza rete: la
+  trasmissione riprende da sola in **otto secondi** dal ritorno del segnale,
+  senza toccare niente. Prima, nelle stesse condizioni, non riprendeva.
+- Vale anche per le assenze lunghe: un soccorritore che resta ore fuori
+  copertura - una valle, una galleria - torna visibile da solo appena il
+  telefono ritrova il segnale.
+- Chi aggiorna i telefoni da internet non e' interessato: prende la stessa
+  applicazione per la sua strada. Questo pacchetto serve a chi installa sul
+  posto, senza collegamento.
+
 ## 10.0.4 - 2026-12-10
 
 ### Un computer con l'orologio sbagliato non spegne i soccorritori
