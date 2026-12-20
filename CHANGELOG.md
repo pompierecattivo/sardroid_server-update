@@ -1,5 +1,36 @@
 # Sardroid Server — Changelog
 
+## 10.0.7 - 2026-12-20
+
+### Il ricaricamento dopo l'aggiornamento non si vede piu'
+
+- Alla fine di un aggiornamento la pagina si ricarica: e' necessario,
+  perche' il programma e' cambiato e quello che il browser ha in memoria
+  e' la versione di prima. Finora quel ricaricamento si vedeva - uno
+  sfarfallio, lo schermo che si svuota e si ridisegna.
+- Ora la finestra che dice "installazione in corso" **resta davanti fino
+  all'ultimo istante**, e il ridisegno avviene dietro di essa. Chi guarda
+  vede la finestra sparire su una dashboard gia' pronta, invece di
+  assistere alla pagina che si rifa'.
+- Durante il riavvio quella finestra non si chiude piu' per sbaglio: ne'
+  cliccando di fianco, ne' con il tasto "Piu' tardi". Non c'e' niente da
+  scegliere mentre il server riparte, e chiuderla scoprirebbe la pagina
+  proprio nel momento in cui non deve vedersi.
+- Suggerimento arrivato dalla sessione di SARGest Server, che aveva
+  bloccato la finestra per un altro motivo - impedire di interrompere
+  l'installazione a meta' - e si e' trovata l'effetto senza cercarlo.
+
+### Serve anche a provare l'aggiornamento stesso
+
+- A parte quanto sopra, il programma non cambia rispetto alla 10.0.6.
+- Questa versione esiste per **collaudare dal vivo la nuova finestra di
+  aggiornamento** introdotta con la 10.0.6: quel meccanismo entra in
+  funzione solo a partire dall'aggiornamento successivo, perche' durante
+  l'installazione della 10.0.6 la pagina aperta nel browser era ancora
+  quella vecchia. Per vederlo funzionare serviva un aggiornamento in
+  piu', e questo e' quello.
+- Chi non ha motivo di aggiornare puo' tranquillamente saltarla.
+
 ## 10.0.6 - 2026-12-20
 
 ### Durante un aggiornamento la pagina non sembra piu' rotta

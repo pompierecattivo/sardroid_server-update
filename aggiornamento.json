@@ -1,12 +1,13 @@
 {
-    "versione":  "10.0.6",
+    "versione":  "10.0.7",
     "url":  "https://github.com/pompierecattivo/sardroid_server-update/releases/latest/download/SardroidServer.exe",
     "changelog_url":  "https://github.com/pompierecattivo/sardroid_server-update/blob/main/CHANGELOG.md",
     "note":  [
-                 "Quando si installa un aggiornamento il server si chiude e riparte: e' il modo in cui l'aggiornamento funziona, e per qualche secondo non risponde a nessuno. In quei secondi la dashboard accendeva tre spie rosse - Internet, Broker, WebSocket - e avvisava che il collegamento era caduto. **Nessuna delle tre diceva il vero**: la rete c'era, il broker stava benissimo, mancava solo il server, e mancava perche' glielo avevamo chiesto noi.",
-                 "Adesso la pagina sa che quel riavvio e' previsto e resta tranquilla. Al posto delle spie rosse mostra una finestra che dice cosa sta succedendo, con una barra che avanza.",
-                 "**La pagina aspetta il server invece di indovinare quanto ci mette.** Prima si ricaricava dopo cinque secondi fissi: se il riavvio durava di piu' - e su una macchina carica succede - si ricaricava su un server ancora assente, e compariva la schermata di errore del browser. Ora chiede al server se e' tornato una volta al secondo e si ricarica appena risponde: su una prova con riavvio da sette secondi, la pagina e' tornata a sette e nove.",
-                 "**Se il server non torna, la pagina non si ricarica alla cieca.** Dopo un minuto di attesa lascia scritto che l'installazione sta durando piu' del previsto e di ricaricare fra poco. Meglio una pagina ferma e leggibile che una schermata di errore.",
-                 "Metodo preso dalla sessione di SARGest Server, che lo aveva gia' risolto nello stesso modo."
+                 "Alla fine di un aggiornamento la pagina si ricarica: e' necessario, perche' il programma e' cambiato e quello che il browser ha in memoria e' la versione di prima. Finora quel ricaricamento si vedeva - uno sfarfallio, lo schermo che si svuota e si ridisegna.",
+                 "Ora la finestra che dice \"installazione in corso\" **resta davanti fino all'ultimo istante**, e il ridisegno avviene dietro di essa. Chi guarda vede la finestra sparire su una dashboard gia' pronta, invece di assistere alla pagina che si rifa'.",
+                 "Durante il riavvio quella finestra non si chiude piu' per sbaglio: ne' cliccando di fianco, ne' con il tasto \"Piu' tardi\". Non c'e' niente da scegliere mentre il server riparte, e chiuderla scoprirebbe la pagina proprio nel momento in cui non deve vedersi.",
+                 "Suggerimento arrivato dalla sessione di SARGest Server, che aveva bloccato la finestra per un altro motivo - impedire di interrompere l'installazione a meta' - e si e' trovata l'effetto senza cercarlo.",
+                 "A parte quanto sopra, il programma non cambia rispetto alla 10.0.6.",
+                 "Questa versione esiste per **collaudare dal vivo la nuova finestra di aggiornamento** introdotta con la 10.0.6: quel meccanismo entra in funzione solo a partire dall'aggiornamento successivo, perche' durante l'installazione della 10.0.6 la pagina aperta nel browser era ancora quella vecchia. Per vederlo funzionare serviva un aggiornamento in piu', e questo e' quello."
              ]
 }
