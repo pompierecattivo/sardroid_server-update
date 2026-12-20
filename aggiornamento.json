@@ -1,10 +1,10 @@
 {
-    "versione":  "10.0.9",
+    "versione":  "10.1.0",
     "url":  "https://github.com/pompierecattivo/sardroid_server-update/releases/latest/download/SardroidServer.exe",
     "changelog_url":  "https://github.com/pompierecattivo/sardroid_server-update/blob/main/CHANGELOG.md",
     "note":  [
-                 "Il programma non cambia in niente rispetto alla 10.0.8.",
-                 "Le correzioni alla finestra di aggiornamento entrano in funzione solo **dall'aggiornamento successivo** a quello che le installa: la pagina che esegue l'installazione e' quella del server ancora in esecuzione, non quella che si sta installando. Per vederle all'opera serviva un aggiornamento in piu', e questo e' quello.",
+                 "Il programma non cambia rispetto alla 10.0.9.",
+                 "Serve a confermare che l'avviso \"Connessione persa col server locale\", che compariva a meta' aggiornamento, non si presenta piu'. Quella finestrella la mostrava un controllo che sorveglia il collegamento e che durante un riavvio previsto ora tace: la correzione e' nella 10.0.8, ma per vederla serve che la pagina aperta nel browser sia gia' quella corretta.",
                  "Chi non ha motivo di aggiornare puo' tranquillamente saltarla."
              ]
 }

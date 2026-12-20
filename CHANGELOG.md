@@ -1,5 +1,18 @@
 # Sardroid Server — Changelog
 
+## 10.1.0 - 2026-12-20
+
+### Nessuna novita': chiude la verifica dell'aggiornamento
+
+- Il programma non cambia rispetto alla 10.0.9.
+- Serve a confermare che l'avviso "Connessione persa col server locale",
+  che compariva a meta' aggiornamento, non si presenta piu'. Quella
+  finestrella la mostrava un controllo che sorveglia il collegamento e
+  che durante un riavvio previsto ora tace: la correzione e' nella
+  10.0.8, ma per vederla serve che la pagina aperta nel browser sia gia'
+  quella corretta.
+- Chi non ha motivo di aggiornare puo' tranquillamente saltarla.
+
 ## 10.0.9 - 2026-12-20
 
 ### Nessuna novita': serve a vedere le correzioni della 10.0.8
