@@ -1,5 +1,17 @@
 # Sardroid Server — Changelog
 
+## 10.0.9 - 2026-12-20
+
+### Nessuna novita': serve a vedere le correzioni della 10.0.8
+
+- Il programma non cambia in niente rispetto alla 10.0.8.
+- Le correzioni alla finestra di aggiornamento entrano in funzione solo
+  **dall'aggiornamento successivo** a quello che le installa: la pagina
+  che esegue l'installazione e' quella del server ancora in esecuzione,
+  non quella che si sta installando. Per vederle all'opera serviva un
+  aggiornamento in piu', e questo e' quello.
+- Chi non ha motivo di aggiornare puo' tranquillamente saltarla.
+
 ## 10.0.8 - 2026-12-20
 
 ### La pagina di errore durante l'aggiornamento non compare piu'
