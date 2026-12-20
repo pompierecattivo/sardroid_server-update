@@ -1,5 +1,33 @@
 # Sardroid Server — Changelog
 
+## 10.0.6 - 2026-12-20
+
+### Durante un aggiornamento la pagina non sembra piu' rotta
+
+- Quando si installa un aggiornamento il server si chiude e riparte: e'
+  il modo in cui l'aggiornamento funziona, e per qualche secondo non
+  risponde a nessuno. In quei secondi la dashboard accendeva tre spie
+  rosse - Internet, Broker, WebSocket - e avvisava che il collegamento
+  era caduto. **Nessuna delle tre diceva il vero**: la rete c'era, il
+  broker stava benissimo, mancava solo il server, e mancava perche'
+  glielo avevamo chiesto noi.
+- Adesso la pagina sa che quel riavvio e' previsto e resta tranquilla.
+  Al posto delle spie rosse mostra una finestra che dice cosa sta
+  succedendo, con una barra che avanza.
+- **La pagina aspetta il server invece di indovinare quanto ci mette.**
+  Prima si ricaricava dopo cinque secondi fissi: se il riavvio durava di
+  piu' - e su una macchina carica succede - si ricaricava su un server
+  ancora assente, e compariva la schermata di errore del browser. Ora
+  chiede al server se e' tornato una volta al secondo e si ricarica
+  appena risponde: su una prova con riavvio da sette secondi, la pagina
+  e' tornata a sette e nove.
+- **Se il server non torna, la pagina non si ricarica alla cieca.** Dopo
+  un minuto di attesa lascia scritto che l'installazione sta durando
+  piu' del previsto e di ricaricare fra poco. Meglio una pagina ferma e
+  leggibile che una schermata di errore.
+- Metodo preso dalla sessione di SARGest Server, che lo aveva gia'
+  risolto nello stesso modo.
+
 ## 10.0.5 - 2026-12-16
 
 ### Nel pacchetto c'e' l'applicazione 8.5

@@ -1,12 +1,12 @@
 {
-    "versione":  "10.0.5",
+    "versione":  "10.0.6",
     "url":  "https://github.com/pompierecattivo/sardroid_server-update/releases/latest/download/SardroidServer.exe",
     "changelog_url":  "https://github.com/pompierecattivo/sardroid_server-update/blob/main/CHANGELOG.md",
     "note":  [
-                 "Il programma del server non cambia: questa versione esiste per **distribuire l'applicazione aggiornata** che viaggia dentro al pacchetto, quella che si installa sui telefoni senza passare da internet.",
-                 "L'applicazione 8.5 corregge il modo in cui un telefono torna a trasmettere dopo essere rimasto senza rete. Prima, in alcuni casi, un telefono che usciva dalla copertura e poi rientrava **restava muto**: il server lo dava per spento e la sua posizione non arrivava piu', anche con la rete tornata. Per riaverlo bisognava aprire l'applicazione a mano.",
-                 "Misurato il 16 dicembre su un telefono vero, con 23 minuti senza rete: la trasmissione riprende da sola in **otto secondi** dal ritorno del segnale, senza toccare niente. Prima, nelle stesse condizioni, non riprendeva.",
-                 "Vale anche per le assenze lunghe: un soccorritore che resta ore fuori copertura - una valle, una galleria - torna visibile da solo appena il telefono ritrova il segnale.",
-                 "Chi aggiorna i telefoni da internet non e' interessato: prende la stessa applicazione per la sua strada. Questo pacchetto serve a chi installa sul posto, senza collegamento."
+                 "Quando si installa un aggiornamento il server si chiude e riparte: e' il modo in cui l'aggiornamento funziona, e per qualche secondo non risponde a nessuno. In quei secondi la dashboard accendeva tre spie rosse - Internet, Broker, WebSocket - e avvisava che il collegamento era caduto. **Nessuna delle tre diceva il vero**: la rete c'era, il broker stava benissimo, mancava solo il server, e mancava perche' glielo avevamo chiesto noi.",
+                 "Adesso la pagina sa che quel riavvio e' previsto e resta tranquilla. Al posto delle spie rosse mostra una finestra che dice cosa sta succedendo, con una barra che avanza.",
+                 "**La pagina aspetta il server invece di indovinare quanto ci mette.** Prima si ricaricava dopo cinque secondi fissi: se il riavvio durava di piu' - e su una macchina carica succede - si ricaricava su un server ancora assente, e compariva la schermata di errore del browser. Ora chiede al server se e' tornato una volta al secondo e si ricarica appena risponde: su una prova con riavvio da sette secondi, la pagina e' tornata a sette e nove.",
+                 "**Se il server non torna, la pagina non si ricarica alla cieca.** Dopo un minuto di attesa lascia scritto che l'installazione sta durando piu' del previsto e di ricaricare fra poco. Meglio una pagina ferma e leggibile che una schermata di errore.",
+                 "Metodo preso dalla sessione di SARGest Server, che lo aveva gia' risolto nello stesso modo."
              ]
 }
