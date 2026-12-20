@@ -1,5 +1,27 @@
 # Sardroid Server — Changelog
 
+## 10.1.3 - 2026-12-20
+
+### Dopo un aggiornamento la dashboard si rilegge per intero
+
+- La correzione della 10.1.1 ha fatto sparire l'avviso "Connessione
+  persa", ma ha lasciato scoperto il seguito: la pagina appena
+  ricaricata faceva quattordici letture verso un server che stava ancora
+  avviandosi, **tutte fallite, e nessuno le riprovava**.
+- Si vedeva cosi': l'intestazione continuava a dichiarare la versione
+  precedente, la pillola dell'aggiornamento restava accesa su una
+  versione gia' installata, e la mappa non compariva per una ventina di
+  secondi perche' la connessione a internet risultava assente quando non
+  lo era.
+- Ora, quando la pagina nasce da un aggiornamento, dopo qualche secondo
+  rilegge tutto quello che era caduto a vuoto: versione, licenza,
+  informazioni dell'intestazione, dati della sessione, stato delle
+  mappe. E ricontrolla internet senza aspettare il giro dei trenta
+  secondi.
+- Una di queste letture aveva gia' il suo rimedio, scritto tempo fa da
+  chi aveva incontrato il problema su quella sola e lo aveva risolto
+  solo li'. Adesso vale per tutte.
+
 ## 10.1.2 - 2026-12-20
 
 ### Nessuna novita': e' l'aggiornamento che prova sé stesso
@@ -9,9 +31,6 @@
   introdotta nella 10.1.1: la pagina che si ricarica a fine
   installazione non deve piu' mostrare l'avviso "Connessione persa col
   server locale".
-- Il meccanismo e' gia' stato verificato a mano, simulando il
-  ricaricamento. Questa versione serve a confermarlo nelle condizioni
-  reali, che non sono mai identiche a quelle di una prova.
 - Chi non ha motivo di aggiornare puo' tranquillamente saltarla.
 
 ## 10.1.1 - 2026-12-20
