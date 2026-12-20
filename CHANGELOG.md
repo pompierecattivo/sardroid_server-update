@@ -1,5 +1,24 @@
 # Sardroid Server — Changelog
 
+## 10.1.1 - 2026-12-20
+
+### L'avviso "Connessione persa" a fine aggiornamento non compare piu'
+
+- Era l'ultimo pezzo rimasto, e si nascondeva nel punto meno sospetto:
+  l'avviso **non arrivava dalla pagina che eseguiva l'aggiornamento** -
+  li' era gia' zitto dalla 10.0.8 - ma da quella **ricaricata subito
+  dopo**, a server appena tornato.
+- Una pagina appena caricata non sa niente di quello che e' successo
+  prima: nasce convinta che sia una giornata come un'altra. Intanto il
+  server sta finendo di avviarsi, le prime richieste non trovano
+  risposta, e il controllo che sorveglia il collegamento conclude - in
+  buona fede - che qualcosa si e' rotto.
+- Ora, prima di ricaricare, la pagina lascia detto alla propria erede che
+  viene da un riavvio. L'erede lo legge, aspetta in silenzio venti
+  secondi che il server finisca, poi torna a sorvegliare come sempre.
+- Per chi aggiorna, la differenza e' che l'aggiornamento finisce e basta:
+  nessuna finestrella da chiudere, nessun pulsante da premere.
+
 ## 10.1.0 - 2026-12-20
 
 ### Nessuna novita': chiude la verifica dell'aggiornamento
