@@ -1,5 +1,31 @@
 # Sardroid Server — Changelog
 
+## 10.0.8 - 2026-12-20
+
+### La pagina di errore durante l'aggiornamento non compare piu'
+
+- Installando la 10.0.7 compariva ancora, per qualche secondo, la
+  schermata del browser "Impossibile raggiungere il sito". Non era il
+  meccanismo di attesa a sbagliare: quello aspettava correttamente. Era
+  **un altro controllo** - quello che sorveglia il collegamento col
+  server e dopo sei tentativi falliti propone di ricaricare la pagina.
+- Durante un riavvio quei sei tentativi sono garantiti, perche' li
+  produce l'attesa stessa: in sei secondi il controllo scattava e
+  ricaricava la pagina su un server ancora chiuso. Adesso tace quando il
+  riavvio e' previsto, e riprende a sorvegliare appena finito.
+- Spariscono anche gli avvisi e i suggerimenti che comparivano nel
+  frattempo, dicendo che il collegamento era caduto.
+
+### La barra di avanzamento non scappa piu' sotto il bordo
+
+- Nella finestra dell'aggiornamento, premendo per scaricare o installare,
+  la barra di avanzamento finiva sotto le note di rilascio e serviva
+  scorrere dentro la finestra per vederla - proprio mentre e' la sola
+  cosa che conta guardare.
+- Ora la barra sta fuori dall'area che scorre, accanto ai pulsanti: a
+  scorrere e' solo il testo delle note, che le stanno sopra e non la
+  spingono piu' in basso. Verificato con otto note.
+
 ## 10.0.7 - 2026-12-20
 
 ### Il ricaricamento dopo l'aggiornamento non si vede piu'

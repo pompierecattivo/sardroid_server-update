@@ -1,13 +1,12 @@
 {
-    "versione":  "10.0.7",
+    "versione":  "10.0.8",
     "url":  "https://github.com/pompierecattivo/sardroid_server-update/releases/latest/download/SardroidServer.exe",
     "changelog_url":  "https://github.com/pompierecattivo/sardroid_server-update/blob/main/CHANGELOG.md",
     "note":  [
-                 "Alla fine di un aggiornamento la pagina si ricarica: e' necessario, perche' il programma e' cambiato e quello che il browser ha in memoria e' la versione di prima. Finora quel ricaricamento si vedeva - uno sfarfallio, lo schermo che si svuota e si ridisegna.",
-                 "Ora la finestra che dice \"installazione in corso\" **resta davanti fino all'ultimo istante**, e il ridisegno avviene dietro di essa. Chi guarda vede la finestra sparire su una dashboard gia' pronta, invece di assistere alla pagina che si rifa'.",
-                 "Durante il riavvio quella finestra non si chiude piu' per sbaglio: ne' cliccando di fianco, ne' con il tasto \"Piu' tardi\". Non c'e' niente da scegliere mentre il server riparte, e chiuderla scoprirebbe la pagina proprio nel momento in cui non deve vedersi.",
-                 "Suggerimento arrivato dalla sessione di SARGest Server, che aveva bloccato la finestra per un altro motivo - impedire di interrompere l'installazione a meta' - e si e' trovata l'effetto senza cercarlo.",
-                 "A parte quanto sopra, il programma non cambia rispetto alla 10.0.6.",
-                 "Questa versione esiste per **collaudare dal vivo la nuova finestra di aggiornamento** introdotta con la 10.0.6: quel meccanismo entra in funzione solo a partire dall'aggiornamento successivo, perche' durante l'installazione della 10.0.6 la pagina aperta nel browser era ancora quella vecchia. Per vederlo funzionare serviva un aggiornamento in piu', e questo e' quello."
+                 "Installando la 10.0.7 compariva ancora, per qualche secondo, la schermata del browser \"Impossibile raggiungere il sito\". Non era il meccanismo di attesa a sbagliare: quello aspettava correttamente. Era **un altro controllo** - quello che sorveglia il collegamento col server e dopo sei tentativi falliti propone di ricaricare la pagina.",
+                 "Durante un riavvio quei sei tentativi sono garantiti, perche' li produce l'attesa stessa: in sei secondi il controllo scattava e ricaricava la pagina su un server ancora chiuso. Adesso tace quando il riavvio e' previsto, e riprende a sorvegliare appena finito.",
+                 "Spariscono anche gli avvisi e i suggerimenti che comparivano nel frattempo, dicendo che il collegamento era caduto.",
+                 "Nella finestra dell'aggiornamento, premendo per scaricare o installare, la barra di avanzamento finiva sotto le note di rilascio e serviva scorrere dentro la finestra per vederla - proprio mentre e' la sola cosa che conta guardare.",
+                 "Ora la barra sta fuori dall'area che scorre, accanto ai pulsanti: a scorrere e' solo il testo delle note, che le stanno sopra e non la spingono piu' in basso. Verificato con otto note."
              ]
 }
