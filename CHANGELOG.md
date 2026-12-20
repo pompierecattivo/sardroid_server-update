@@ -1,5 +1,19 @@
 # Sardroid Server — Changelog
 
+## 10.1.2 - 2026-12-20
+
+### Nessuna novita': e' l'aggiornamento che prova sé stesso
+
+- Il programma non cambia rispetto alla 10.1.1.
+- Serve a vedere all'opera, su un aggiornamento vero, la correzione
+  introdotta nella 10.1.1: la pagina che si ricarica a fine
+  installazione non deve piu' mostrare l'avviso "Connessione persa col
+  server locale".
+- Il meccanismo e' gia' stato verificato a mano, simulando il
+  ricaricamento. Questa versione serve a confermarlo nelle condizioni
+  reali, che non sono mai identiche a quelle di una prova.
+- Chi non ha motivo di aggiornare puo' tranquillamente saltarla.
+
 ## 10.1.1 - 2026-12-20
 
 ### L'avviso "Connessione persa" a fine aggiornamento non compare piu'
