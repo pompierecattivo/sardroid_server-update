@@ -1,5 +1,58 @@
 # Sardroid Server — Changelog
 
+## 10.1.4 - 2026-12-21
+
+### La versione non dipende piu' da internet
+
+- La versione scritta in alto a sinistra la metteva il controllo degli
+  aggiornamenti, che per fare il suo lavoro **esce su internet**: legge
+  l'elenco delle versioni da GitHub e lo confronta con quella installata.
+  Se internet mancava - o se quella richiesta falliva, cosa che succede
+  sempre subito dopo un aggiornamento - la dashboard non sapeva dire
+  quale versione stesse girando.
+- Era un dato che il server conosce benissimo e che non riguarda
+  nessun altro. Ora lo chiede a lui, e il controllo degli aggiornamenti
+  torna a occuparsi di una cosa sola: dire se c'e' qualcosa di nuovo.
+- Se la pagina si apre mentre il server sta ancora partendo, riprova per
+  qualche secondo; se proprio non ottiene risposta lascia il posto vuoto
+  invece di scrivere un numero inventato.
+
+### Le spie tornano a dire quello che vedono
+
+- Durante un aggiornamento le tre spie in alto - Internet, Broker,
+  WebSocket - venivano messe a tacere, perche' la caduta era prevista e
+  non volevamo allarmare. Era una complicazione che non pagava: tre rami
+  in tre punti diversi del programma per evitare qualche secondo di
+  rosso su cose che erano davvero giu'.
+- Ora le spie dicono il vero e risalgono da sole quando il server torna,
+  con i loro tempi.
+
+### La dashboard torna davvero aggiornata, senza ricaricarla a mano
+
+- Dopo un aggiornamento la pagina tornava in uno stato sbagliato:
+  l'intestazione continuava a dichiarare la versione precedente, la
+  pillola dell'aggiornamento restava accesa su una versione gia'
+  installata, e la connessione a internet risultava assente per una
+  ventina di secondi - con la mappa che non compariva. Premere F5
+  rimetteva tutto a posto, ed era il dettaglio che ha portato alla
+  causa.
+- **Il motivo: la pagina si ricaricava addosso al server che stava
+  morendo, non a quello appena nato.** Quando si installa un
+  aggiornamento il server resta attivo ancora un secondo, il tempo di
+  rispondere; e il controllo che aspetta il suo ritorno faceva la prima
+  domanda esattamente dopo un secondo. Una corsa fra due orologi: se
+  arrivava un istante prima, riceveva un "sono qui" dal server in
+  chiusura e ricaricava subito. La pagina nasceva mentre il programma
+  veniva sostituito, e tutte le sue letture iniziali cadevano a vuoto.
+- Ora non basta che il server risponda: bisogna **prima averlo visto
+  sparire**. Solo dopo, la prima risposta e' quella del programma nuovo,
+  e la pagina nasce su un server finito di avviare.
+- Questo spiega anche perche' F5 funzionava sempre: una ricarica fatta a
+  mano avviene per forza dopo, a server gia' in piedi.
+- Cadono con lui gli strascichi che ne derivavano, inseguiti per piu'
+  versioni: spie che restavano rosse, avvisi di collegamento perso,
+  versione non aggiornata.
+
 ## 10.1.3 - 2026-12-20
 
 ### Dopo un aggiornamento la dashboard si rilegge per intero
