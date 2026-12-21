@@ -1,5 +1,17 @@
 # Sardroid Server — Changelog
 
+## 10.1.6 - 2026-12-21
+
+### Nessuna novita': chiude la verifica dell'aggiornamento
+
+- Il programma non cambia rispetto alla 10.1.5.
+- Serve a vedere all'opera, su un aggiornamento vero, l'ultima
+  correzione: la pagina che aspetta non solo che il server risponda, ma
+  che abbia **finito di avviarsi**. Quel meccanismo entra in funzione a
+  partire dall'aggiornamento successivo a quello che lo installa, e la
+  10.1.5 e' andata liscia senza averlo potuto usare.
+- Chi non ha motivo di aggiornare puo' tranquillamente saltarla.
+
 ## 10.1.5 - 2026-12-21
 
 ### Dopo un aggiornamento la dashboard e' subito completa

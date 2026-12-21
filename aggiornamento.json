@@ -1,12 +1,10 @@
 {
-    "versione":  "10.1.5",
-    "url":  "https://github.com/pompierecattivo/sardroid_server-update/releases/latest/download/SardroidServer.exe",
-    "changelog_url":  "https://github.com/pompierecattivo/sardroid_server-update/blob/main/CHANGELOG.md",
-    "note":  [
-                 "Installando la 10.1.4 la pagina tornava, ma vuota a meta': la versione in alto a sinistra, il broker e le mappe restavano senza valore, e la spia di internet rimaneva rossa per una ventina di secondi con la mappa che non compariva.",
-                 "**La causa, misurata:** la pagina si ricaricava appena il server rispondeva, ma rispondere non vuol dire essere pronto. Fra il momento in cui il programma apre la porta e quello in cui sessione, broker e controllo aggiornamenti funzionano passano **6,2 secondi** - misurati sul programma installato. In quella finestra la pagina nasceva e le sue prime letture cadevano a vuoto.",
-                 "Ora il programma dichiara quando ha davvero finito di avviarsi, e la pagina aspetta quel momento prima di ricaricarsi. Nasce su un server completo, e trova tutto al primo colpo.",
-                 "**La spia di internet non aspetta piu' mezzo minuto.** Il primo controllo partiva mentre il server non c'era ancora e falliva; il successivo arrivava trenta secondi dopo. Adesso, se il primo fallisce, si riprova dopo tre secondi. Se la rete manca davvero la spia resta rossa, come deve.",
-                 "Una nota per chi sviluppa: lo stesso ritardo in sviluppo e' di zero secondi, ed e' il motivo per cui questo difetto si vedeva solo sul programma installato."
-             ]
+  "versione": "10.1.6",
+  "url": "https://github.com/pompierecattivo/sardroid_server-update/releases/latest/download/SardroidServer.exe",
+  "changelog_url": "https://github.com/pompierecattivo/sardroid_server-update/blob/main/CHANGELOG.md",
+  "note": [
+    "Il programma non cambia rispetto alla 10.1.5.",
+    "Serve a vedere all'opera, su un aggiornamento vero, l'ultima correzione: la pagina che aspetta non solo che il server risponda, ma che abbia **finito di avviarsi**. Quel meccanismo entra in funzione a partire dall'aggiornamento successivo a quello che lo installa, e la 10.1.5 e' andata liscia senza averlo potuto usare.",
+    "Chi non ha motivo di aggiornare puo' tranquillamente saltarla."
+  ]
 }
