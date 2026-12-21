@@ -1,13 +1,12 @@
 {
-    "versione":  "10.1.4",
+    "versione":  "10.1.5",
     "url":  "https://github.com/pompierecattivo/sardroid_server-update/releases/latest/download/SardroidServer.exe",
     "changelog_url":  "https://github.com/pompierecattivo/sardroid_server-update/blob/main/CHANGELOG.md",
     "note":  [
-                 "La versione scritta in alto a sinistra la metteva il controllo degli aggiornamenti, che per fare il suo lavoro **esce su internet**: legge l'elenco delle versioni da GitHub e lo confronta con quella installata. Se internet mancava - o se quella richiesta falliva, cosa che succede sempre subito dopo un aggiornamento - la dashboard non sapeva dire quale versione stesse girando.",
-                 "Era un dato che il server conosce benissimo e che non riguarda nessun altro. Ora lo chiede a lui, e il controllo degli aggiornamenti torna a occuparsi di una cosa sola: dire se c'e' qualcosa di nuovo.",
-                 "Se la pagina si apre mentre il server sta ancora partendo, riprova per qualche secondo; se proprio non ottiene risposta lascia il posto vuoto invece di scrivere un numero inventato.",
-                 "Durante un aggiornamento le tre spie in alto - Internet, Broker, WebSocket - venivano messe a tacere, perche' la caduta era prevista e non volevamo allarmare. Era una complicazione che non pagava: tre rami in tre punti diversi del programma per evitare qualche secondo di rosso su cose che erano davvero giu'.",
-                 "Ora le spie dicono il vero e risalgono da sole quando il server torna, con i loro tempi.",
-                 "Dopo un aggiornamento la pagina tornava in uno stato sbagliato: l'intestazione continuava a dichiarare la versione precedente, la pillola dell'aggiornamento restava accesa su una versione gia' installata, e la connessione a internet risultava assente per una ventina di secondi - con la mappa che non compariva. Premere F5 rimetteva tutto a posto, ed era il dettaglio che ha portato alla causa."
+                 "Installando la 10.1.4 la pagina tornava, ma vuota a meta': la versione in alto a sinistra, il broker e le mappe restavano senza valore, e la spia di internet rimaneva rossa per una ventina di secondi con la mappa che non compariva.",
+                 "**La causa, misurata:** la pagina si ricaricava appena il server rispondeva, ma rispondere non vuol dire essere pronto. Fra il momento in cui il programma apre la porta e quello in cui sessione, broker e controllo aggiornamenti funzionano passano **6,2 secondi** - misurati sul programma installato. In quella finestra la pagina nasceva e le sue prime letture cadevano a vuoto.",
+                 "Ora il programma dichiara quando ha davvero finito di avviarsi, e la pagina aspetta quel momento prima di ricaricarsi. Nasce su un server completo, e trova tutto al primo colpo.",
+                 "**La spia di internet non aspetta piu' mezzo minuto.** Il primo controllo partiva mentre il server non c'era ancora e falliva; il successivo arrivava trenta secondi dopo. Adesso, se il primo fallisce, si riprova dopo tre secondi. Se la rete manca davvero la spia resta rossa, come deve.",
+                 "Una nota per chi sviluppa: lo stesso ritardo in sviluppo e' di zero secondi, ed e' il motivo per cui questo difetto si vedeva solo sul programma installato."
              ]
 }

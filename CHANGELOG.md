@@ -1,5 +1,31 @@
 # Sardroid Server — Changelog
 
+## 10.1.5 - 2026-12-21
+
+### Dopo un aggiornamento la dashboard e' subito completa
+
+- Installando la 10.1.4 la pagina tornava, ma vuota a meta': la
+  versione in alto a sinistra, il broker e le mappe restavano senza
+  valore, e la spia di internet rimaneva rossa per una ventina di
+  secondi con la mappa che non compariva.
+- **La causa, misurata:** la pagina si ricaricava appena il server
+  rispondeva, ma rispondere non vuol dire essere pronto. Fra il momento
+  in cui il programma apre la porta e quello in cui sessione, broker e
+  controllo aggiornamenti funzionano passano **6,2 secondi** - misurati
+  sul programma installato. In quella finestra la pagina nasceva e le
+  sue prime letture cadevano a vuoto.
+- Ora il programma dichiara quando ha davvero finito di avviarsi, e la
+  pagina aspetta quel momento prima di ricaricarsi. Nasce su un server
+  completo, e trova tutto al primo colpo.
+- **La spia di internet non aspetta piu' mezzo minuto.** Il primo
+  controllo partiva mentre il server non c'era ancora e falliva; il
+  successivo arrivava trenta secondi dopo. Adesso, se il primo fallisce,
+  si riprova dopo tre secondi. Se la rete manca davvero la spia resta
+  rossa, come deve.
+- Una nota per chi sviluppa: lo stesso ritardo in sviluppo e' di zero
+  secondi, ed e' il motivo per cui questo difetto si vedeva solo sul
+  programma installato.
+
 ## 10.1.4 - 2026-12-21
 
 ### La versione non dipende piu' da internet
