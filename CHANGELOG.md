@@ -1,5 +1,20 @@
 # Sardroid Server — Changelog
 
+## 10.1.8 - 2026-12-28
+
+### Nuova versione dell'app Sardroid nel pacchetto
+
+Il server porta con se' una copia dell'app Android, per installarla sui
+telefoni dove non c'e' internet: si scarica dalla dashboard e si passa al
+telefono via cavo o Bluetooth.
+
+Questa versione aggiorna quella copia. Le modifiche all'app sono
+sostanziali, quindi vale la pena aggiornare il server anche se il server
+stesso non cambia: altrimenti chi installa da qui continua a mettere sui
+telefoni una versione superata.
+
+Niente altro cambia: il programma si comporta esattamente come la 10.1.7.
+
 ## 10.1.7 - 2026-12-28
 
 ### Niente cambia per chi lo usa
