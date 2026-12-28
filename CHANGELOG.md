@@ -1,5 +1,77 @@
 # Sardroid Server — Changelog
 
+## 10.1.7 - 2026-12-28
+
+### Niente cambia per chi lo usa
+
+Questa versione non aggiunge funzioni e non ne corregge nessuna: il
+programma si comporta esattamente come la 10.1.6. Chi non ha motivo di
+aggiornare puo' saltarla.
+
+Dentro ci sono tre cose che servono a chi lavora sul codice, e un chiarimento
+nato da uno scambio con la sessione che sviluppa l'app.
+
+### La scelta sulla coda dei messaggi adesso e' scritta
+
+Il server dice al broker di non conservargli niente fra una connessione e
+l'altra: un messaggio arrivato mentre era spento e' perso, non consegnato
+in ritardo. E' la scelta giusta per heartbeat e posizioni, perche' un
+battito consegnato con dieci minuti di ritardo non dice che il telefono era
+vivo dieci minuti fa - dice solo che la coda era lunga.
+
+Quella scelta pero' non era scritta da nessuna parte: era il
+comportamento predefinito della libreria MQTT. Adesso e' esplicita nei due
+punti in cui il server si collega, compreso quello dietro il proxy
+dell'ufficio, dove le cadute sono piu' frequenti.
+
+Il comportamento non cambia di una virgola. Cambia che il giorno in cui la
+libreria dovesse cambiare idea, il server continuera' a fare quello che
+abbiamo deciso invece di seguirla in silenzio.
+
+### Due avvertenze per chi legge i log
+
+Il server scrive i log in ora locale ma timbra i messaggi in ora di
+Greenwich. In Italia sono un'ora di differenza, e chi confronta i due
+valori a mente conclude che c'e' un ritardo di un'ora che non esiste.
+
+E' successo davvero: la sessione dell'app ci e' inciampata due volte in
+un'ora e ne ha dedotto una coda di messaggi trattenuti che non c'era. Il
+programma calcolava bene, era la lettura a occhio a ingannare.
+
+Adesso l'avvertenza sta accanto al punto che genera i timbri, con la misura
+che la dimostra.
+
+### Un controllo in piu' prima dei rilasci
+
+La funzione che genera i timbri di data e' scritta in cinque file diversi.
+Oggi sono identiche; il giorno che qualcuno ne corregge una sola, il server
+comincia a produrre due formati di data e nessun messaggio di errore dice
+perche'. Le date non sono come il codice: una riga scritta male resta nel
+database anche dopo che il difetto e' stato corretto.
+
+Non le abbiamo unificate: toccare cinque file perche' oggi sono identiche
+significa rischiare di rompere dati veri - quelli che le app gia'
+installate leggono - per un beneficio che non si vede. Abbiamo aggiunto
+invece un controllo che diventa rosso prima del rilascio se le cinque
+smettono di coincidere.
+
+Il controllo verifica anche che il timbro degli heartbeat continui ad
+arrivare da li': l'app, dalla 8.7, ci appoggia sopra la decisione di
+ignorare i battiti troppo vecchi.
+
+I controlli automatici prima di ogni rilascio salgono da 102 a 120.
+
+### Una cosa verificata e non toccata
+
+Durante lo stesso scambio e' emerso il dubbio che il server pubblicasse le
+zone su due canali diversi - uno all'accoppiamento del telefono e uno alle
+modifiche - col rischio che una zona disegnata durante l'intervento
+arrivasse al telefono solo dopo un riaggancio.
+
+Verificato: non e' cosi'. Ogni modifica alle zone viene inviata al canale
+riservato a ciascun telefono accoppiato, quindi arriva subito. Nessuna
+correzione necessaria.
+
 ## 10.1.6 - 2026-12-21
 
 ### Nessuna novita': chiude la verifica dell'aggiornamento
